@@ -36,18 +36,18 @@ const MainLayout: React.FC<MainLayoutProps> = ({
   return (
     <ToastProvider>
       <div className="min-h-screen bg-gray-50">
-        <Header 
+        <Header
           showSearch={showSearch}
           showNotifications={showNotifications}
         />
-       role: {currentUser?.role}
+        {/*   role: {currentUser?.role} */}
         <div className="flex">
           {/* Sidebar */}
           {showSidebar && (
             <aside className="hidden md:flex md:w-64 md:flex-col">
               <div className="flex flex-col flex-grow pt-5 bg-white border-r border-gray-200 overflow-y-auto">
                 {sidebarContent || (
-                  <Navigation 
+                  <Navigation
                     userRole={currentUser?.role as 'user' | 'creator' | 'admin'}
                     variant="sidebar"
                   />
@@ -71,7 +71,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({
         <Footer />
 
         {/* Mobile Navigation */}
-        <Navigation 
+        <Navigation
           userRole={currentUser?.role as 'user' | 'creator' | 'admin'}
           variant="bottom"
         />

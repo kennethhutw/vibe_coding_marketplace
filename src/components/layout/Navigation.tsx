@@ -18,8 +18,8 @@ interface NavItem {
   roles?: ('user' | 'creator' | 'admin')[];
 }
 
-const Navigation: React.FC<NavigationProps> = ({ 
-  currentPath, 
+const Navigation: React.FC<NavigationProps> = ({
+  currentPath,
   userRole = 'user',
   variant = 'sidebar'
 }) => {
@@ -98,10 +98,10 @@ const Navigation: React.FC<NavigationProps> = ({
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
         </svg>
       ),
-      roles: [ 'creator', 'admin']
+      roles: ['creator', 'admin']
     },
     {
-      href: '/creator',
+      href: '/creator_center',
       label: '創作者中心',
       icon: (
         <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -123,7 +123,7 @@ const Navigation: React.FC<NavigationProps> = ({
     }
   ];
 
-  const filteredNavItems = navItems.filter(item => 
+  const filteredNavItems = navItems.filter(item =>
     !item.roles || item.roles.includes(userRole)
   );
 

@@ -16,6 +16,7 @@ import {
   Menu,
   Plus
 } from 'lucide-react';
+import { usePathname } from 'next/navigation';
 
 interface HeaderProps {
   showSearch?: boolean;
@@ -35,6 +36,9 @@ const Header: React.FC<HeaderProps> = ({
   const mobileMenuRef = useRef<HTMLDivElement>(null);
 
   const user = session?.user;
+
+  const pathname = usePathname();
+  const activePath = pathname;
 
   // Close menus when clicking outside
   useEffect(() => {
@@ -73,6 +77,15 @@ const Header: React.FC<HeaderProps> = ({
       .slice(0, 2);
   };
 
+  console.log("activePath ===========", activePath);
+
+  const isActive = (href: string) => {
+    if (href === '/') {
+      return activePath === '/';
+    }
+    return activePath.startsWith(href);
+  };
+
   return (
     <header className="sticky top-0 z-40 w-full border-b border-gray-200 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
@@ -104,16 +117,16 @@ const Header: React.FC<HeaderProps> = ({
         <div className="flex items-center space-x-4">
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-6">
-            <Link href="/apps" className="text-sm font-medium text-gray-700 hover:text-gray-900">
+            <Link href="/apps" className={`text-sm font-medium text-gray-700  ${isActive('/apps') ? ' text-blue-700' : 'text-gray-700 underline underline-offset-8'} hover:text-gray-900`}>
               應用程式
             </Link>
-            <Link href="/auctions" className="text-sm font-medium text-gray-700 hover:text-gray-900">
+            <Link href="/auctions" className={`text-sm font-medium text-gray-700  ${isActive('/auctions') ? ' text-blue-700 underline underline-offset-8' : 'text-gray-700'} hover:text-gray-900`}>
               拍賣
             </Link>
-            <Link href="/creators" className="text-sm font-medium text-gray-700 hover:text-gray-900">
+            <Link href="/creators" className={`text-sm font-medium text-gray-700  ${isActive('/creators') ? ' text-blue-700 underline underline-offset-8' : 'text-gray-700'} hover:text-gray-900`}>
               創作者
             </Link>
-            <Link href="/invest" className="text-sm font-medium text-gray-700 hover:text-gray-900">
+            <Link href="/invest" className={`text-sm font-medium text-gray-700  ${isActive('/invest') ? ' text-blue-700 underline underline-offset-8' : 'text-gray-700'} hover:text-gray-900`}>
               投資
             </Link>
           </nav>
@@ -322,7 +335,7 @@ const Header: React.FC<HeaderProps> = ({
             >
               投資
             </Link>
-            
+
             {/* Mobile Add App Button */}
             {user ? (
               <Link
