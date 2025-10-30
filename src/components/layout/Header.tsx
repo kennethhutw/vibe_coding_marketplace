@@ -77,8 +77,6 @@ const Header: React.FC<HeaderProps> = ({
       .slice(0, 2);
   };
 
-  console.log("activePath ===========", activePath);
-
   const isActive = (href: string) => {
     if (href === '/') {
       return activePath === '/';
@@ -117,7 +115,7 @@ const Header: React.FC<HeaderProps> = ({
         <div className="flex items-center space-x-4">
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-6">
-            <Link href="/apps" className={`text-sm font-medium text-gray-700  ${isActive('/apps') ? ' text-blue-700' : 'text-gray-700 underline underline-offset-8'} hover:text-gray-900`}>
+            <Link href="/apps" className={`text-sm font-medium text-gray-700  ${isActive('/apps') ? ' text-blue-700 underline underline-offset-8' : 'text-gray-700'} hover:text-gray-900`}>
               應用程式
             </Link>
             <Link href="/auctions" className={`text-sm font-medium text-gray-700  ${isActive('/auctions') ? ' text-blue-700 underline underline-offset-8' : 'text-gray-700'} hover:text-gray-900`}>
@@ -138,7 +136,7 @@ const Header: React.FC<HeaderProps> = ({
               className="hidden sm:flex items-center space-x-2"
               asChild
             >
-              <Link href="/creator/apps/quick-create">
+              <Link href="/creator/apps/new">
                 <Plus className="h-4 w-4" />
                 <span>新增應用程式</span>
               </Link>
@@ -216,6 +214,17 @@ const Header: React.FC<HeaderProps> = ({
                     >
                       <User className="mr-3 h-4 w-4" />
                       個人資料
+                    </Link>
+                    <Link
+                      href="/creator/apps"
+                      className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+                      onClick={() => setIsUserMenuOpen(false)}
+                    >
+                      <svg className="mr-3 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                      </svg>
+
+                      應用程式
                     </Link>
                     <Link
                       href="/settings"

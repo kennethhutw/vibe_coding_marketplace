@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
     }
 
     // 根據不同的內容類型生成不同的內容
-    let generatedContent = '';
+    let generatedContent:any = '';
 
     switch (contentType) {
       case 'description':

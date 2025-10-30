@@ -44,14 +44,14 @@ export default function CreateAuctionForm({
   const [loadingApps, setLoadingApps] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState(false)
-  
+
   // Fetch user's auctionable apps
   useEffect(() => {
     if (isOpen && session?.user && !preselectedApp) {
       fetchUserApps()
     }
   }, [isOpen, session, preselectedApp])
-  
+
   // Reset form when modal opens/closes
   useEffect(() => {
     if (isOpen) {
@@ -66,13 +66,13 @@ export default function CreateAuctionForm({
       setSuccess(false)
     }
   }, [isOpen, preselectedApp])
-  
+
   const fetchUserApps = async () => {
     setLoadingApps(true)
     try {
-      const response = await fetch('/api/apps?creator=me&auctionable=true')
+      const response = await fetch('/api/apps?creator=me&auctionable=true&limit=10&page=1')
       const data = await response.json()
-      
+
       if (data.success) {
         setUserApps(data.data.apps)
       } else {
@@ -84,12 +84,12 @@ export default function CreateAuctionForm({
       setLoadingApps(false)
     }
   }
-  
+
   const handleInputChange = (field: keyof FormData, value: any) => {
     setFormData(prev => ({ ...prev, [field]: value }))
     if (error) setError('')
   }
-  
+
   const validateForm = (): string | null => {
     if (!formData.appId) return 'Please select an app'
     if (!formData.title.trim()) return 'Title is required'
@@ -105,19 +105,19 @@ export default function CreateAuctionForm({
     }
     return null
   }
-  
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    
+
     const validationError = validateForm()
     if (validationError) {
       setError(validationError)
       return
     }
-    
+
     setLoading(true)
     setError('')
-    
+
     try {
       const response = await fetch('/api/auctions', {
         method: 'POST',
@@ -126,9 +126,9 @@ export default function CreateAuctionForm({
         },
         body: JSON.stringify(formData)
       })
-      
+
       const data = await response.json()
-      
+
       if (data.success) {
         setSuccess(true)
         setTimeout(() => {
@@ -144,9 +144,9 @@ export default function CreateAuctionForm({
       setLoading(false)
     }
   }
-  
+
   const selectedApp = preselectedApp || userApps.find(app => app._id.toString() === formData.appId)
-  
+
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Create New Auction">
       <div className="max-w-2xl mx-auto">
@@ -196,7 +196,7 @@ export default function CreateAuctionForm({
                 )}
               </div>
             )}
-            
+
             {/* Selected App Preview */}
             {selectedApp && (
               <Card className="p-4 bg-gray-50">
@@ -211,7 +211,7 @@ export default function CreateAuctionForm({
                 </div>
               </Card>
             )}
-            
+
             {/* Auction Title */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -231,7 +231,7 @@ export default function CreateAuctionForm({
                 {formData.title.length}/100 characters
               </p>
             </div>
-            
+
             {/* Description */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -251,7 +251,7 @@ export default function CreateAuctionForm({
                 {formData.description.length}/1000 characters
               </p>
             </div>
-            
+
             {/* Pricing */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
@@ -268,7 +268,7 @@ export default function CreateAuctionForm({
                   required
                 />
               </div>
-              
+
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Reserve Price ($) <span className="text-gray-500">(Optional)</span>
@@ -283,7 +283,7 @@ export default function CreateAuctionForm({
                 />
               </div>
             </div>
-            
+
             {/* Duration */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -301,7 +301,7 @@ export default function CreateAuctionForm({
                 <option value={30}>30 Days</option>
               </select>
             </div>
-            
+
             {/* Error Message */}
             {error && (
               <div className="flex items-center gap-2 p-3 bg-red-50 border border-red-200 rounded-lg text-red-700">
@@ -309,7 +309,7 @@ export default function CreateAuctionForm({
                 <span className="text-sm">{error}</span>
               </div>
             )}
-            
+
             {/* Info Box */}
             <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
               <div className="flex items-start gap-2">
@@ -325,7 +325,7 @@ export default function CreateAuctionForm({
                 </div>
               </div>
             </div>
-            
+
             {/* Submit Buttons */}
             <div className="flex gap-3 pt-4">
               <Button

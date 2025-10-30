@@ -12,20 +12,22 @@ export const POST = withAuth(async (req: NextRequest, { params }: { params: { id
   const user = (req as any).user
 
   // Find the app and check ownership
-  const app = await App.findById(params.id)
-  
+  const app = await App.findById((await params).id)
+
   if (!app) {
     throw new NotFoundError('App not found')
   }
 
   // Check if user owns the app or is admin
   if (app.creator.toString() !== user.id && user.role !== 'admin') {
-    return new Response(JSON.stringify({ error: 'Unauthorized' }), { 
+    return new Response(JSON.stringify({ error: 'Unauthorized' }), {
       status: 403,
       headers: { 'Content-Type': 'application/json' }
     })
   }
-
+  console.log("Validating =================")
+  console.log("app =================", app)
+  console.log("app.toObject( =================", app.toObject())
   // Validate app data against full schema before publishing
   try {
     validateSchema(AppCreateSchema, app.toObject())
@@ -33,18 +35,20 @@ export const POST = withAuth(async (req: NextRequest, { params }: { params: { id
     throw new ValidationError(`Cannot publish app: ${error instanceof Error ? error.message : 'Validation failed'}`)
   }
 
+  console.log("publishing =================")
+
   // Update app status to published
   app.status = 'published'
   app.publishedAt = new Date()
   app.updatedAt = new Date()
-  
+
   await app.save()
 
   // Populate creator info for response
   await app.populate('creator', 'username displayName avatar')
 
-  return createSuccessResponse({ 
+  return createSuccessResponse({
     app,
-    message: 'App published successfully' 
+    message: 'App published successfully'
   })
 })

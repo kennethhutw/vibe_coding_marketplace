@@ -1,7 +1,7 @@
 import mongoose, { Schema, Document } from 'mongoose'
 import { App as AppType } from '@/types'
 
-export interface AppDocument extends Omit<AppType, '_id'>, Document {}
+export interface AppDocument extends Omit<AppType, '_id'>, Document { }
 
 const AppSchema = new Schema<AppDocument>({
   title: {
@@ -13,14 +13,14 @@ const AppSchema = new Schema<AppDocument>({
   },
   description: {
     type: String,
-    required: true,
+
     trim: true,
     minlength: 10,
     maxlength: 500
   },
   longDescription: {
     type: String,
-    required: true,
+
     trim: true,
     minlength: 50,
     maxlength: 5000
@@ -60,15 +60,13 @@ const AppSchema = new Schema<AppDocument>({
   },
   media: {
     screenshots: [{
-      type: String,
-      required: true
+      type: String
     }],
     videos: [{
       type: String
     }],
     logo: {
-      type: String,
-      required: true
+      type: String
     },
     banner: String
   },
@@ -82,7 +80,7 @@ const AppSchema = new Schema<AppDocument>({
       type: Number,
       min: 0,
       validate: {
-        validator: function(this: AppDocument, v: number) {
+        validator: function (this: AppDocument, v: number) {
           return this.pricing.type === 'free' ? v === undefined || v === 0 : v > 0
         },
         message: 'Price must be greater than 0 for paid apps'
@@ -117,6 +115,11 @@ const AppSchema = new Schema<AppDocument>({
       min: 0
     },
     favorites: {
+      type: Number,
+      default: 0,
+      min: 0
+    },
+    revenue: {
       type: Number,
       default: 0,
       min: 0
@@ -163,7 +166,7 @@ AppSchema.index({ title: 'text', description: 'text' })
 AppSchema.index({ status: 1 })
 
 // Virtual for average rating
-AppSchema.virtual('averageRating').get(function() {
+AppSchema.virtual('averageRating').get(function () {
   return this.stats.reviewCount > 0 ? this.stats.rating : 0
 })
 

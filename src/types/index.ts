@@ -73,6 +73,7 @@ export interface App {
     rating: number
     reviewCount: number
     favorites: number
+    revenue: number
   }
   features: string[]
   requirements: {

@@ -61,7 +61,7 @@ const QuickCreateApp = () => {
     }
 
     setIsGenerating(true);
-    
+
     try {
       // 並行生成所有內容
       const [descResponse, longDescResponse, featuresResponse, tagsResponse] = await Promise.all([
@@ -121,8 +121,8 @@ const QuickCreateApp = () => {
     try {
       const appData = {
         title: appName.trim(),
-        description: generatedContent.description,
-        longDescription: generatedContent.longDescription,
+        description: generatedContent.description || '',
+        longDescription: generatedContent.longDescription || '',
         category: category || '其他',
         tags: generatedContent.tags,
         features: generatedContent.features,
@@ -133,6 +133,8 @@ const QuickCreateApp = () => {
         },
         status: 'draft'
       };
+
+      console.log("handleQuickCreate ============", appData);
 
       const response = await fetch('/api/apps', {
         method: 'POST',
@@ -170,6 +172,10 @@ const QuickCreateApp = () => {
       const appData = {
         title: appName.trim(),
         category: category || '其他',
+        description: '11111111vwrewcwewwe',
+        longDescription: '222222222222222222 vwevwewewevwevw sssssssssssssssssssssssss',
+        tags: generatedContent.tags || [],
+        features: generatedContent.features || [],
         pricing: {
           type: 'free',
           price: 0,
@@ -188,8 +194,9 @@ const QuickCreateApp = () => {
 
       if (response.ok) {
         const result = await response.json();
+        console.log("bbbbb result ============", result);
         showSuccess('應用程式草稿創建成功！');
-        router.push(`/creator/apps/${result.app._id}/edit`);
+        router.push(`/creator/apps/${result.data.app._id}/edit`);
       } else {
         const error = await response.json();
         throw new Error(error.error?.message || error.message || '創建失敗');

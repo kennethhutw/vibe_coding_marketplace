@@ -14,18 +14,18 @@ interface ProvidersProps {
 export function Providers({ children }: ProvidersProps) {
   return (
     <SessionProvider>
-      <PerformanceProvider>
-        <AccessibilityProvider>
-          <AlertProvider>
-            <ToastProvider>
-              <RealTimeCommunicationProvider>
-                {children}
-                <AccessibilityToolbar />
-              </RealTimeCommunicationProvider>
-            </ToastProvider>
-          </AlertProvider>
-        </AccessibilityProvider>
-      </PerformanceProvider>
+      {/*  <PerformanceProvider> */}
+      <AccessibilityProvider>
+        <AlertProvider>
+          <ToastProvider>
+            <RealTimeCommunicationProvider>
+              {children}
+              <AccessibilityToolbar />
+            </RealTimeCommunicationProvider>
+          </ToastProvider>
+        </AlertProvider>
+      </AccessibilityProvider>
+      {/*     </PerformanceProvider> */}
     </SessionProvider>
   )
 }

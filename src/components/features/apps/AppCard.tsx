@@ -1,5 +1,6 @@
 'use client'
 
+import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
 import { App } from '@/types'
@@ -13,24 +14,27 @@ interface AppCardProps {
   showStats?: boolean
 }
 
-export function AppCard({ 
-  app, 
-  variant, 
-  showActions = true, 
-  showStats = true 
+export function AppCard({
+  app,
+  variant,
+  showActions = true,
+  showStats = true
 }: AppCardProps) {
+  const router = useRouter()
   const isGridView = variant === 'grid'
+  console.log("AppCard =============== ", app)
+  const handleCardClick = () => {
+    router.push(`/apps/${app._id}`)
+  }
 
   const cardContent = (
-    <Card className={`overflow-hidden transition-all duration-200 hover:shadow-lg ${
-      isGridView ? 'h-full' : 'flex flex-row'
-    }`}>
-      {/* App Logo/Image */}
-      <div className={`relative ${
-        isGridView 
-          ? 'aspect-video w-full' 
-          : 'w-32 h-32 flex-shrink-0'
+    <Card className={`overflow-hidden transition-all duration-200 hover:shadow-lg ${isGridView ? 'h-full' : 'flex flex-row'
       }`}>
+      {/* App Logo/Image */}
+      <div className={`relative ${isGridView
+        ? 'aspect-video w-full'
+        : 'w-32 h-32 flex-shrink-0'
+        }`}>
         <Image
           src={app.media.logo || '/placeholder-app.png'}
           alt={app.title}
@@ -38,14 +42,14 @@ export function AppCard({
           className="object-cover"
           sizes={isGridView ? "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw" : "128px"}
         />
-        
+
         {/* Price Badge */}
         {app.pricing.type !== 'free' && (
           <div className="absolute top-2 right-2 bg-blue-600 text-white px-2 py-1 rounded text-xs font-medium">
             {app.pricing.price ? formatPrice(app.pricing.price, app.pricing.currency) : 'Freemium'}
           </div>
         )}
-        
+
         {app.pricing.type === 'free' && (
           <div className="absolute top-2 right-2 bg-green-600 text-white px-2 py-1 rounded text-xs font-medium">
             免費
@@ -66,9 +70,8 @@ export function AppCard({
         </div>
 
         {/* Description */}
-        <p className={`text-gray-600 text-sm mb-3 ${
-          isGridView ? 'line-clamp-2' : 'line-clamp-1'
-        }`}>
+        <p className={`text-gray-600 text-sm mb-3 ${isGridView ? 'line-clamp-2' : 'line-clamp-1'
+          }`}>
           {app.description}
         </p>
 
@@ -91,9 +94,8 @@ export function AppCard({
 
         {/* Stats */}
         {showStats && (
-          <div className={`flex items-center gap-4 text-sm text-gray-600 ${
-            isGridView ? 'mb-3' : 'mb-2'
-          }`}>
+          <div className={`flex items-center gap-4 text-sm text-gray-600 ${isGridView ? 'mb-3' : 'mb-2'
+            }`}>
             {/* Rating */}
             <div className="flex items-center gap-1">
               <svg className="w-4 h-4 text-yellow-400 fill-current" viewBox="0 0 20 20">
@@ -130,7 +132,7 @@ export function AppCard({
             >
               查看詳情
             </Link>
-            
+
             {app.isAuctionable && (
               <Link
                 href={`/auctions?app=${app._id}`}
@@ -146,8 +148,8 @@ export function AppCard({
   )
 
   return (
-    <Link href={`/apps/${app._id}`} className="block">
+    <div onClick={handleCardClick} className="block">
       {cardContent}
-    </Link>
+    </div>
   )
 }

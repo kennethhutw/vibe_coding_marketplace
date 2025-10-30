@@ -46,17 +46,17 @@ export default function AppDetailPage() {
         // Fetch app details
         const appResponse = await fetch(`/api/apps/${appId}`)
         const appData: ApiResponse<App> = await appResponse.json()
-
-        if (!appData.success || !appData.data) {
+        console.log("api appData ===========", appData);
+        if (!appData.success || !appData.data?.app) {
           throw new Error(appData.error?.message || '應用程式不存在')
         }
 
-        setApp(appData.data)
+        setApp(appData.data?.app)
 
         // Fetch reviews
         const reviewsResponse = await fetch(`/api/reviews?appId=${appId}&limit=10`)
         const reviewsData: ApiResponse<{ reviews: Review[] }> = await reviewsResponse.json()
-
+        console.log("api reviewsData ===========", reviewsData);
         if (reviewsData.success && reviewsData.data) {
           setReviews(reviewsData.data.reviews)
         }
@@ -114,6 +114,9 @@ export default function AppDetailPage() {
     )
   }
 
+  console.log("error 1111 ===========", error);
+  console.log("app 2222 ===========", app);
+
   if (error || !app) {
     return (
       <MainLayout>
@@ -138,9 +141,9 @@ export default function AppDetailPage() {
       <div className="container mx-auto px-4 py-8">
         {/* Breadcrumb */}
         <div className="mb-6">
-          <Breadcrumb 
-            type="app" 
-            data={{ title: app.title, category: app.category }} 
+          <Breadcrumb
+            type="app"
+            data={{ title: app.title, category: app.category }}
           />
         </div>
 
@@ -151,32 +154,32 @@ export default function AppDetailPage() {
           {/* Main Content */}
           <div className="lg:col-span-2 space-y-8">
             {/* Media Gallery */}
-            <AppMediaGallery media={app.media} title={app.title} />
-
+            {/*  <AppMediaGallery media={app.media} title={app.title} />
+ */}
             {/* Description */}
-            <AppDescription 
+            {/*  <AppDescription
               description={app.longDescription}
               features={app.features}
-            />
+            /> */}
 
             {/* Reviews */}
-            <AppReviews 
+            {/*  <AppReviews
               appId={app._id.toString()}
               reviews={reviews}
               stats={app.stats}
-            />
+            /> */}
           </div>
 
           {/* Sidebar */}
           <div className="space-y-6">
             {/* Investment Stats */}
-            <InvestmentStats 
+            {/*     <InvestmentStats
               appId={app._id.toString()}
               showRecentInvestors={true}
-            />
+            /> */}
 
             {/* Support Actions */}
-            <div className="space-y-3">
+            {/*  <div className="space-y-3">
               <Button
                 onClick={handleSponsor}
                 className="w-full bg-pink-600 hover:bg-pink-700"
@@ -192,34 +195,34 @@ export default function AppDetailPage() {
                 <TrendingUp className="w-4 h-4 mr-2" />
                 Invest in this App
               </Button>
-            </div>
+            </div> */}
 
             {/* Tech Specs */}
-            <AppTechSpecs 
+            {/*    <AppTechSpecs
               techStack={app.techStack}
               requirements={app.requirements}
               category={app.category}
               tags={app.tags}
-            />
+            /> */}
 
             {/* Recommendations */}
-            <AppRecommendations 
+            {/*    <AppRecommendations
               currentAppId={app._id.toString()}
               category={app.category}
               tags={app.tags}
-            />
+            /> */}
           </div>
         </div>
 
         {/* Investor Wall */}
-        <div className="mt-12">
-          <InvestorWall 
+        {/*   <div className="mt-12">
+          <InvestorWall
             appId={app._id.toString()}
             title={`${app.title} Supporters`}
             showTopInvestors={true}
             maxInvestors={50}
           />
-        </div>
+        </div> */}
       </div>
 
       {/* Sponsorship Modal */}

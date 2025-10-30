@@ -5,11 +5,29 @@ import { useSession } from 'next-auth/react';
 import { redirect } from 'next/navigation';
 import { useRouter } from 'next/navigation';
 import { MainLayout } from '@/components/layout/MainLayout';
-import { Button } from '@/components/ui/Button';
 import { FileUpload } from '@/components/common/FileUpload';
 import { ArrowLeft, Save, Eye, Sparkles, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import { useToastHelpers } from '@/hooks/useToastHelpers';
+import { useParams } from 'next/navigation';
+import {
+  Button,
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  CardFooter,
+  Modal,
+  Form,
+  FormField,
+  FormLabel,
+  FormInput,
+  FormTextarea,
+  FormSelect,
+  FormError
+} from '@/components/ui';
+import { boolean } from 'zod';
 
 interface AppEditPageProps {
   params: {
@@ -17,7 +35,7 @@ interface AppEditPageProps {
   };
 }
 
-const AppEditPage = ({ params }: AppEditPageProps) => {
+const AppEditPage = () => {
   const { data: session, status } = useSession();
   const router = useRouter();
   const { showSuccess, showError } = useToastHelpers();
@@ -25,6 +43,15 @@ const AppEditPage = ({ params }: AppEditPageProps) => {
   const [isSaving, setIsSaving] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
   const [app, setApp] = useState<any>(null);
+
+  const [isTagModalOpen, setIsTagModalOpen] = useState(false);
+  const [newTag, setNewTag] = useState<string>("");
+  /*   features */
+  const [isFeatureModalOpen, setIsFeatureModalOpen] = useState(false);
+  const [newFeature, setNewFeature] = useState<string>("");
+
+  const params = useParams();
+  const appId = params.id;
 
   const categories = [
     '生產力工具',
@@ -43,14 +70,15 @@ const AppEditPage = ({ params }: AppEditPageProps) => {
     if (status === 'authenticated') {
       fetchApp();
     }
-  }, [status, params.id]);
+  }, [status, appId]);
 
   const fetchApp = async () => {
     try {
-      const response = await fetch(`/api/apps/${params.id}`);
+      const response = await fetch(`/api/apps/${appId}`);
       if (response.ok) {
         const data = await response.json();
-        setApp(data.app);
+        console.log("data ==========", data);
+        setApp(data.data.app);
       } else {
         showError('應用程式不存在或無權限訪問');
         router.push('/creator/apps');
@@ -68,6 +96,15 @@ const AppEditPage = ({ params }: AppEditPageProps) => {
       ...prev,
       [field]: value
     }));
+  };
+
+  const handleBooleanInputChange = (field: string, value: any) => {
+    console.log("handleBooleanInputChange value ==============", value)
+    app.isAuctionable = Boolean(value);
+    console.log("handleBooleanInputChange before ==============", app)
+    setApp(app);
+
+    console.log("handleBooleanInputChange after ==============", app)
   };
 
   const handleNestedInputChange = (parent: string, field: string, value: any) => {
@@ -103,27 +140,27 @@ const AppEditPage = ({ params }: AppEditPageProps) => {
     }
 
     setIsGenerating(true);
-    
+
     try {
       const response = await fetch('/api/ai/generate-app-content', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ 
-          appName: app.title, 
-          category: app.category, 
-          contentType 
+        body: JSON.stringify({
+          appName: app.title,
+          category: app.category,
+          contentType
         })
       });
 
       if (response.ok) {
         const data = await response.json();
-        
+
         if (contentType === 'features' || contentType === 'tags') {
           handleInputChange(contentType, data.content);
         } else {
           handleInputChange(contentType, data.content);
         }
-        
+
         showSuccess(`AI ${contentType} 生成完成！`);
       } else {
         throw new Error('生成失敗');
@@ -135,6 +172,24 @@ const AppEditPage = ({ params }: AppEditPageProps) => {
       setIsGenerating(false);
     }
   };
+
+  const handleSaveNewTag = () => {
+
+    addArrayItem('tags', newTag);
+    setNewTag('')
+    setIsTagModalOpen(false)
+
+    console.log("save after new tag =======", app)
+  }
+
+  const handleSaveNewFeature = () => {
+
+    addArrayItem('features', newFeature);
+    setNewFeature('')
+    setIsFeatureModalOpen(false)
+
+    console.log("save after new feature =======", app)
+  }
 
   const handleSave = async () => {
     if (!app?.title?.trim()) {
@@ -171,7 +226,7 @@ const AppEditPage = ({ params }: AppEditPageProps) => {
     // 檢查必填欄位
     const requiredFields = ['title', 'description', 'longDescription', 'category'];
     const missingFields = requiredFields.filter(field => !app[field]?.trim());
-    
+
     if (missingFields.length > 0) {
       showError(`請完善以下必填欄位：${missingFields.join(', ')}`);
       return;
@@ -199,9 +254,10 @@ const AppEditPage = ({ params }: AppEditPageProps) => {
 
       if (response.ok) {
         showSuccess('應用程式已發布！');
-        router.push(`/apps/${params.id}`);
+         router.push(`/apps/${params.id}`);
       } else {
         const error = await response.json();
+        console.log("error =======================", error)
         throw new Error(error.message || '發布失敗');
       }
     } catch (error) {
@@ -242,7 +298,7 @@ const AppEditPage = ({ params }: AppEditPageProps) => {
                 </Link>
               </Button>
             </div>
-            
+
             <div className="flex items-center space-x-3">
               <Button
                 onClick={handleSave}
@@ -261,7 +317,7 @@ const AppEditPage = ({ params }: AppEditPageProps) => {
                   </>
                 )}
               </Button>
-              
+
               <Button
                 onClick={handlePublish}
                 disabled={isSaving}
@@ -271,7 +327,7 @@ const AppEditPage = ({ params }: AppEditPageProps) => {
               </Button>
             </div>
           </div>
-          
+
           <h1 className="text-3xl font-bold text-gray-900">編輯應用程式</h1>
           <p className="text-gray-600 mt-2">完善您的應用程式資訊</p>
         </div>
@@ -282,7 +338,7 @@ const AppEditPage = ({ params }: AppEditPageProps) => {
             {/* Basic Information */}
             <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
               <h2 className="text-lg font-semibold text-gray-900 mb-4">基本資訊</h2>
-              
+
               <div className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -368,7 +424,7 @@ const AppEditPage = ({ params }: AppEditPageProps) => {
             {/* Logo Upload */}
             <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
               <h2 className="text-lg font-semibold text-gray-900 mb-4">應用程式 Logo</h2>
-              
+
               <FileUpload
                 type="app-logo"
                 accept="image/*"
@@ -397,7 +453,7 @@ const AppEditPage = ({ params }: AppEditPageProps) => {
                   AI 生成
                 </Button>
               </div>
-              
+
               <div className="space-y-3">
                 {app.features?.map((feature: string, index: number) => (
                   <div key={index} className="flex items-center space-x-2">
@@ -420,11 +476,11 @@ const AppEditPage = ({ params }: AppEditPageProps) => {
                     </Button>
                   </div>
                 ))}
-                
+
                 <Button
                   type="button"
                   variant="outline"
-                  onClick={() => addArrayItem('features', '新功能')}
+                  onClick={() => setIsFeatureModalOpen(true) /* addArrayItem('features', '新功能') */}
                   className="w-full"
                 >
                   添加功能
@@ -446,7 +502,7 @@ const AppEditPage = ({ params }: AppEditPageProps) => {
                   AI 生成
                 </Button>
               </div>
-              
+
               <div className="flex flex-wrap gap-2">
                 {app.tags?.map((tag: string, index: number) => (
                   <span
@@ -463,12 +519,12 @@ const AppEditPage = ({ params }: AppEditPageProps) => {
                     </button>
                   </span>
                 ))}
-                
+
                 <Button
                   type="button"
                   variant="outline"
                   size="sm"
-                  onClick={() => addArrayItem('tags', '新標籤')}
+                  onClick={() => setIsTagModalOpen(true) /* addArrayItem('tags', '新標籤') */}
                 >
                   + 添加標籤
                 </Button>
@@ -481,26 +537,25 @@ const AppEditPage = ({ params }: AppEditPageProps) => {
             {/* Status */}
             <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
               <h3 className="text-lg font-semibold text-gray-900 mb-4">發布狀態</h3>
-              
+
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-sm text-gray-600">狀態</span>
-                  <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                    app.status === 'published' 
-                      ? 'bg-green-100 text-green-800' 
-                      : 'bg-yellow-100 text-yellow-800'
-                  }`}>
+                  <span className={`px-2 py-1 rounded-full text-xs font-medium ${app.status === 'published'
+                    ? 'bg-green-100 text-green-800'
+                    : 'bg-yellow-100 text-yellow-800'
+                    }`}>
                     {app.status === 'published' ? '已發布' : '草稿'}
                   </span>
                 </div>
-                
+
                 <div className="flex items-center justify-between">
                   <span className="text-sm text-gray-600">創建時間</span>
                   <span className="text-sm text-gray-900">
                     {new Date(app.createdAt).toLocaleDateString()}
                   </span>
                 </div>
-                
+
                 <div className="flex items-center justify-between">
                   <span className="text-sm text-gray-600">最後更新</span>
                   <span className="text-sm text-gray-900">
@@ -513,7 +568,7 @@ const AppEditPage = ({ params }: AppEditPageProps) => {
             {/* Pricing */}
             <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
               <h3 className="text-lg font-semibold text-gray-900 mb-4">定價設定</h3>
-              
+
               <div className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -548,8 +603,111 @@ const AppEditPage = ({ params }: AppEditPageProps) => {
                 )}
               </div>
             </div>
+
+            {/* Auction */}
+            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+              <h3 className="text-lg font-semibold text-gray-900 mb-4">拍賣</h3>
+
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    是否拍賣
+                  </label>
+                  <select
+                    value={app.isAuctionable}
+                    onChange={(e) => handleBooleanInputChange('isAuctionable', e.target.value)}
+                    className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                  >
+                    <option value="false">No</option>
+                    <option value="true">Yes</option>
+
+                  </select>
+                </div>
+
+              </div>
+            </div>
           </div>
         </div>
+
+        <Modal
+          isOpen={isTagModalOpen}
+          onClose={() => setIsTagModalOpen(false)}
+          title="新標籤"
+          description="新增標籤"
+        >
+          <div className="space-y-4">
+            <div>
+              <label htmlFor="newTag" className="block text-sm font-medium text-gray-700 mb-1">
+                新標籤
+              </label>
+              <div className="relative">
+
+                <input
+                  id="newTag"
+                  name="newTag"
+                  type="text"
+                  required
+                  className="w-full pl-2 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  placeholder="Enter new Tag"
+                  value={newTag}
+                  onChange={(e) => setNewTag(e.target.value)}
+
+                />
+              </div>
+            </div>
+            <div className="flex justify-end space-x-2">
+              <Button
+                variant="outline"
+                onClick={() => setIsTagModalOpen(false)}
+              >
+                取消
+              </Button>
+              <Button onClick={() => handleSaveNewTag()}>
+                確認
+              </Button>
+            </div>
+          </div>
+        </Modal>
+
+        <Modal
+          isOpen={isFeatureModalOpen}
+          onClose={() => setIsFeatureModalOpen(false)}
+          title="新功能"
+          description="新功能"
+        >
+          <div className="space-y-4">
+            <div>
+              <label htmlFor="newFeature" className="block text-sm font-medium text-gray-700 mb-1">
+                新功能
+              </label>
+              <div className="relative">
+
+                <input
+                  id="newFeature"
+                  name="newFeature"
+                  type="text"
+                  required
+                  className="w-full pl-2 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  placeholder="Enter new feature"
+                  value={newFeature}
+                  onChange={(e) => setNewFeature(e.target.value)}
+
+                />
+              </div>
+            </div>
+            <div className="flex justify-end space-x-2">
+              <Button
+                variant="outline"
+                onClick={() => setIsFeatureModalOpen(false)}
+              >
+                取消
+              </Button>
+              <Button onClick={() => handleSaveNewFeature()}>
+                確認
+              </Button>
+            </div>
+          </div>
+        </Modal>
       </div>
     </MainLayout>
   );

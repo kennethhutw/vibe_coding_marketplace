@@ -8,6 +8,7 @@ const nextConfig = {
       'avatars.githubusercontent.com',
       'images.unsplash.com',
       'via.placeholder.com',
+      'chapel25minio.zeabur.app'
     ],
     formats: ['image/webp', 'image/avif'],
   },

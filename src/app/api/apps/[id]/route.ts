@@ -9,9 +9,10 @@ import { NotFoundError } from '@/lib/errors'
 export const GET = withErrorHandler(async (req: NextRequest, { params }: { params: { id: string } }) => {
   await connectDB()
 
-  const app = await App.findById(params.id)
+  const app = await App.findById((await params).id)
     .populate('creator', 'username displayName avatar stats.rating')
-    .lean()
+    .lean();
+
 
   if (!app) {
     throw new NotFoundError('App not found')
@@ -28,15 +29,17 @@ export const PUT = withAuth(async (req: NextRequest, { params }: { params: { id:
   const user = (req as any).user
 
   // Find the app and check ownership
-  const app = await App.findById(params.id)
-  
+  const app = await App.findById((await params).id)
+
+  console.log("app ================", app);
+
   if (!app) {
     throw new NotFoundError('App not found')
   }
 
   // Check if user owns the app or is admin
   if (app.creator.toString() !== user.id && user.role !== 'admin') {
-    return new Response(JSON.stringify({ error: 'Unauthorized' }), { 
+    return new Response(JSON.stringify({ error: 'Unauthorized' }), {
       status: 403,
       headers: { 'Content-Type': 'application/json' }
     })
@@ -48,7 +51,7 @@ export const PUT = withAuth(async (req: NextRequest, { params }: { params: { id:
   // Update the app
   Object.assign(app, validatedData)
   app.updatedAt = new Date()
-  
+
   await app.save()
 
   // Populate creator info for response
@@ -65,14 +68,14 @@ export const DELETE = withAuth(async (req: NextRequest, { params }: { params: { 
 
   // Find the app and check ownership
   const app = await App.findById(params.id)
-  
+
   if (!app) {
     throw new NotFoundError('App not found')
   }
 
   // Check if user owns the app or is admin
   if (app.creator.toString() !== user.id && user.role !== 'admin') {
-    return new Response(JSON.stringify({ error: 'Unauthorized' }), { 
+    return new Response(JSON.stringify({ error: 'Unauthorized' }), {
       status: 403,
       headers: { 'Content-Type': 'application/json' }
     })

@@ -1,15 +1,55 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { MainLayout } from '@/components/layout/MainLayout';
 import { Plus, Search, Filter, Eye, Edit, Trash2 } from 'lucide-react';
-import { Button } from '@/components/ui/Button';
+import { Button, Modal } from '@/components/ui';
+import { useUserApps } from '@/hooks/useUserApps'
+import { FilterState } from '@/types'
+import { useToastHelpers } from '@/hooks/useToastHelpers';
 
 const CreatorApps = () => {
   const { data: session, status } = useSession();
+  const { apps: Apps, deleteApp, refetch } = useUserApps()
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editItem, setEditItem] = useState<any>(null);
+  const { showSuccess, showError } = useToastHelpers();
+
+  const openDeleteModal = (editItem: any) => {
+    try {
+      setIsModalOpen(true);
+      setEditItem(editItem);
+    } catch (error) {
+      console.error('Error fetching app:', error);
+
+    } finally {
+
+    }
+  };
+
+  const confirmDeleteApp = async () => {
+    try {
+      console.log("Apps editItem =========", editItem);
+      const result = await deleteApp(editItem._id);
+      console.log("Apps result =========", result);
+      if (result) {
+        setIsModalOpen(false);
+        refetch();
+        showSuccess(`${editItem.title} 已刪除！`);
+        setEditItem(null);
+      } else {
+        showError('刪除失敗');
+      }
+    } catch (error) {
+      console.error('Error fetching app:', error);
+      showError('刪除失敗');
+    } finally {
+
+    }
+  };
 
   if (status === 'loading') {
     return (
@@ -26,6 +66,10 @@ const CreatorApps = () => {
   if (session.user.role !== 'creator' && session.user.role !== 'admin') {
     redirect('/dashboard');
   }
+
+
+
+  console.log("Apps =========", Apps);
 
   // Mock data - 在實際應用中這些數據會從 API 獲取
   const apps = [
@@ -120,8 +164,8 @@ const CreatorApps = () => {
         <div className="bg-white rounded-lg shadow-sm border border-gray-200">
           <div className="p-6">
             <div className="space-y-4">
-              {apps.map((app) => (
-                <div key={app.id} className="flex items-center justify-between p-4 border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors">
+              {Apps.map((app) => (
+                <div key={app._id.toString()} className="flex items-center justify-between p-4 border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors">
                   <div className="flex-1">
                     <div className="flex items-center space-x-3">
                       <div className="h-12 w-12 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
@@ -133,13 +177,12 @@ const CreatorApps = () => {
                         <h3 className="font-semibold text-gray-900">{app.title}</h3>
                         <p className="text-sm text-gray-600">{app.description}</p>
                         <div className="flex items-center space-x-4 mt-2">
-                          <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                            app.status === 'published' 
-                              ? 'bg-green-100 text-green-800' 
-                              : app.status === 'draft'
+                          <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${app.status === 'published'
+                            ? 'bg-green-100 text-green-800'
+                            : app.status === 'draft'
                               ? 'bg-yellow-100 text-yellow-800'
                               : 'bg-blue-100 text-blue-800'
-                          }`}>
+                            }`}>
                             {app.status === 'published' ? '已發布' : app.status === 'draft' ? '草稿' : '審核中'}
                           </span>
                           <span className="text-xs text-gray-500">
@@ -154,16 +197,16 @@ const CreatorApps = () => {
                     {/* Stats */}
                     <div className="hidden sm:flex items-center space-x-4 text-sm text-gray-600">
                       <div className="text-center">
-                        <div className="font-medium text-gray-900">{app.downloads}</div>
+                        <div className="font-medium text-gray-900">{app.stats.downloads}</div>
                         <div className="text-xs">下載</div>
                       </div>
                       <div className="text-center">
-                        <div className="font-medium text-gray-900">${app.revenue}</div>
+                        <div className="font-medium text-gray-900">${app.stats?.revenue ? app.stats?.revenue : 0}</div>
                         <div className="text-xs">收入</div>
                       </div>
-                      {app.rating > 0 && (
+                      {app.stats.rating > 0 && (
                         <div className="text-center">
-                          <div className="font-medium text-gray-900">{app.rating}</div>
+                          <div className="font-medium text-gray-900">{app.stats.rating}</div>
                           <div className="text-xs">評分</div>
                         </div>
                       )}
@@ -172,49 +215,76 @@ const CreatorApps = () => {
                     {/* Actions */}
                     <div className="flex items-center space-x-2">
                       <Button variant="ghost" size="sm" asChild>
-                        <Link href={`/apps/${app.id}`}>
+                        <Link href={`/apps/${app._id}`}>
                           <Eye className="w-4 h-4" />
                         </Link>
                       </Button>
                       <Button variant="ghost" size="sm" asChild>
-                        <Link href={`/creator/apps/${app.id}/edit`}>
+                        <Link href={`/creator/apps/${app._id}/edit`}>
                           <Edit className="w-4 h-4" />
                         </Link>
                       </Button>
-                      <Button variant="ghost" size="sm" className="text-red-600 hover:text-red-700">
+                      <Button variant="ghost" size="sm"
+                        onClick={() => openDeleteModal(app)}
+                        className="text-red-600 hover:text-red-700">
                         <Trash2 className="w-4 h-4" />
                       </Button>
                     </div>
                   </div>
-                </div>
-              ))}
-            </div>
 
-            {apps.length === 0 && (
-              <div className="text-center py-12">
-                <div className="h-24 w-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Plus className="h-12 w-12 text-gray-400" />
+                </div>))}
+
+              {Apps.length === 0 && (
+                <div className="text-center py-12">
+                  <div className="h-24 w-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <Plus className="h-12 w-12 text-gray-400" />
+                  </div>
+                  <h3 className="text-lg font-medium text-gray-900 mb-2">還沒有應用程式</h3>
+                  <p className="text-gray-600 mb-4">開始創建您的第一個應用程式</p>
+                  <div className="flex items-center space-x-3">
+                    <Button variant="outline" asChild>
+                      <Link href="/creator/apps/quick-create">
+                        <Plus className="w-4 h-4 mr-2" />
+                        快速創建
+                      </Link>
+                    </Button>
+                    <Button asChild>
+                      <Link href="/creator/apps/new">
+                        <Plus className="w-4 h-4 mr-2" />
+                        詳細創建
+                      </Link>
+                    </Button>
+                  </div>
                 </div>
-                <h3 className="text-lg font-medium text-gray-900 mb-2">還沒有應用程式</h3>
-                <p className="text-gray-600 mb-4">開始創建您的第一個應用程式</p>
-                <div className="flex items-center space-x-3">
-                  <Button variant="outline" asChild>
-                    <Link href="/creator/apps/quick-create">
-                      <Plus className="w-4 h-4 mr-2" />
-                      快速創建
-                    </Link>
-                  </Button>
-                  <Button asChild>
-                    <Link href="/creator/apps/new">
-                      <Plus className="w-4 h-4 mr-2" />
-                      詳細創建
-                    </Link>
-                  </Button>
-                </div>
-              </div>
-            )}
+              )}
+            </div>
           </div>
         </div>
+        <Modal
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          title="確認刪除"
+          description=""
+        >
+          <div className="space-y-4">
+            <p className="text-sm text-gray-600">
+              你確定要刪除此紀錄嗎？- {editItem?.title}
+            </p>
+            <div className="flex justify-end space-x-2">
+              <Button
+                variant="outline"
+                onClick={() => setIsModalOpen(false)}
+              >
+                取消
+              </Button>
+              <Button
+                variant="destructive"
+                onClick={() => confirmDeleteApp()}>
+                確認
+              </Button>
+            </div>
+          </div>
+        </Modal>
       </div>
     </MainLayout>
   );

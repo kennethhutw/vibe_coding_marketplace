@@ -12,20 +12,20 @@ export default function Home() {
   return (
     <>
       {/* Performance Monitoring */}
-      <PerformanceMonitor />
-      
+      {/*       <PerformanceMonitor /> */}
+
       <div className="min-h-screen bg-white">
         {/* Header with Navigation */}
         <Header showSearch={true} showNotifications={false} />
-        
+
         {/* Mobile Navigation */}
         <MobileNavigation />
-        
+
         {/* Main Content */}
         <main>
           {/* Hero Section */}
           <HeroSection />
-          
+
           {/* Homepage Rankings Section */}
           <section className="py-20 bg-gray-50" id="rankings">
             <div className="container mx-auto px-4">
@@ -40,20 +40,20 @@ export default function Home() {
               <HomepageRankings />
             </div>
           </section>
-          
+
           {/* Features Section */}
           <FeaturesSection />
-          
+
           {/* Stats Section */}
           <StatsSection />
-          
+
           {/* CTA Section */}
           <CTASection />
         </main>
-        
+
         {/* Footer */}
         <Footer />
-        
+
         {/* Bottom padding for mobile navigation */}
         <div className="h-16 md:h-0"></div>
       </div>

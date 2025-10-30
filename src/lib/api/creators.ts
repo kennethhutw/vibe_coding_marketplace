@@ -10,13 +10,32 @@ export async function getCreatorByUsername(username: string): Promise<User> {
   }
 
   const result = await response.json()
-  
+
   if (!result.success) {
     throw new Error(result.error?.message || 'Failed to fetch creator')
   }
 
   return result.data
 }
+
+export async function getCreatorByUserId(userId: string): Promise<User> {
+  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || ''}/api/creator/${userId}`, {
+    cache: 'no-store' // Ensure fresh data for SSR
+  })
+
+  if (!response.ok) {
+    throw new Error('Creator not found')
+  }
+
+  const result = await response.json()
+
+  if (!result.success) {
+    throw new Error(result.error?.message || 'Failed to fetch creator')
+  }
+
+  return result.data
+}
+
 
 export async function getCreators(params?: {
   page?: number
@@ -26,7 +45,7 @@ export async function getCreators(params?: {
   sortBy?: string
 }) {
   const searchParams = new URLSearchParams()
-  
+
   if (params?.page) searchParams.set('page', params.page.toString())
   if (params?.limit) searchParams.set('limit', params.limit.toString())
   if (params?.search) searchParams.set('search', params.search)
@@ -40,7 +59,7 @@ export async function getCreators(params?: {
   }
 
   const result = await response.json()
-  
+
   if (!result.success) {
     throw new Error(result.error?.message || 'Failed to fetch creators')
   }
@@ -55,7 +74,7 @@ export async function getCreatorApps(username: string, params?: {
   sortBy?: string
 }) {
   const searchParams = new URLSearchParams()
-  
+
   if (params?.page) searchParams.set('page', params.page.toString())
   if (params?.limit) searchParams.set('limit', params.limit.toString())
   if (params?.category) searchParams.set('category', params.category)
@@ -68,7 +87,7 @@ export async function getCreatorApps(username: string, params?: {
   }
 
   const result = await response.json()
-  
+
   if (!result.success) {
     throw new Error(result.error?.message || 'Failed to fetch creator apps')
   }

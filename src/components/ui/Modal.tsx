@@ -8,11 +8,12 @@ interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
   title?: string;
+  description?: string;
   children: ReactNode;
   size?: 'sm' | 'md' | 'lg' | 'xl';
 }
 
-export function Modal({ isOpen, onClose, title, children, size = 'md' }: ModalProps) {
+export function Modal({ isOpen, onClose, title, children, size = 'md', description }: ModalProps) {
   const sizeClasses = {
     sm: 'max-w-md',
     md: 'max-w-lg',
@@ -62,7 +63,7 @@ export function Modal({ isOpen, onClose, title, children, size = 'md' }: ModalPr
                     </button>
                   </div>
                 )}
-                
+
                 {children}
               </Dialog.Panel>
             </Transition.Child>
@@ -73,5 +74,5 @@ export function Modal({ isOpen, onClose, title, children, size = 'md' }: ModalPr
   );
 }
 
-export const ModalOverlay = Dialog.Overlay;
+/* export const ModalOverlay = Dialog.Overlay; */
 export const ModalContent = Dialog.Panel;

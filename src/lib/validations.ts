@@ -50,7 +50,7 @@ export const AppDraftSchema = z.object({
   description: z.string().optional(),
   longDescription: z.string().optional(),
   media: z.object({
-    logo: z.string().url().optional(),
+    logo: z.string().optional(),
     screenshots: z.array(z.string().url()).default([]),
     videos: z.array(z.string().url()).default([]),
     banner: z.string().url().optional()
@@ -89,7 +89,7 @@ export const AppCreateSchema = z.object({
     .min(15, 'Long description must be at least 15 characters')
     .max(5000, 'Long description must be less than 5000 characters'),
   media: z.object({
-    logo: z.string().url('Logo must be a valid URL'),
+    logo: z.string(),
     screenshots: z.array(z.string().url()).default([]),
     videos: z.array(z.string().url()).default([]),
     banner: z.string().url().optional()
@@ -254,12 +254,12 @@ export const AdvancedSearchSchema = z.object({
 // Validation helper functions
 export function validateSchema<T>(schema: z.ZodSchema<T>, data: unknown): T {
   const result = schema.safeParse(data)
-  
+
   if (!result.success) {
     const errors = result.error.errors.map(err => `${err.path.join('.')}: ${err.message}`)
     throw new Error(`Validation failed: ${errors.join(', ')}`)
   }
-  
+
   return result.data
 }
 
