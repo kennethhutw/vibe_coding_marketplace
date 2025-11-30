@@ -1,0 +1,190 @@
+{
+  "Header": {
+    "apps": "應用程式",
+    "auctions": "競標",
+    "creators": "創作者",
+    "invest": "投資",
+    "wishlist": "願望清單",
+    "faq": "常見問題",
+    "signIn": "登入",
+    "signUp": "註冊",
+    "dashboard": "儀表板",
+    "settings": "設定",
+    "logOut": "登出"
+  },
+  "HeroSection": {
+    "title": "探索、交易、啟動",
+    "subtitle": "創新網頁應用的終極市集。連結創作者、投資潛力，並找到滿足您需求的完美應用程式。",
+    "button": "立即探索",
+    "exploreButton": "探索更多",
+    "signUpButton": "註冊",
+    "highlights": {
+      "apps": "個應用上線",
+      "creators": "位創作者",
+      "deals": "筆交易完成"
+    },
+    "appDirectory": {
+      "title": "應用程式目錄",
+      "description": "瀏覽和搜尋各種功能豐富的應用程式。"
+    },
+    "auctionSystem": {
+      "title": "競標系統",
+      "description": "透明公正的競標機制，讓優質專案獲得應有的價值。"
+    },
+    "creatorCommunity": {
+      "title": "創作者社群",
+      "description": "連結其他創作者，分享想法，並合作開發令人興奮的專案。"
+    },
+    "investmentSponsorship": {
+      "title": "投資與贊助",
+      "description": "支持您喜愛的專案，參與創新應用的發展。"
+    }
+  },
+  "HomepageRankings": {
+    "title": "首頁排行榜",
+    "subtitle": "發現最受歡迎和最新的應用程式，以及頂尖的創作者。",
+    "reloadButton": "重新載入",
+    "popularAppsTitle": "熱門應用",
+    "newestAppsTitle": "最新應用",
+    "topCreatorsTitle": "頂尖創作者",
+    "updateTime": "更新時間",
+    "cachedData": "使用快取資料",
+    "staleData": "資料已過時",
+    "manualRefresh": "請手動刷新",
+    "updating": "更新中...",
+    "more": "查看更多"
+  },
+  "FeaturesSection": {
+    "title": "平台核心功能",
+    "subtitle": "我們提供完整的生態系統，讓開發者與使用者都能找到所需。",
+    "learnMore": "了解更多",
+    "features": {
+      "appDirectory": {
+        "title": "應用程式目錄",
+        "description": "瀏覽和搜尋各種功能豐富的應用程式。"
+      },
+      "smartSearch": {
+        "title": "智能搜尋",
+        "description": "使用進階搜尋演算法，快速找到符合需求的應用程式。"
+      },
+      "auctionSystem": {
+        "title": "競標系統",
+        "description": "透明公正的競標機制，讓優質專案獲得應有的價值。"
+      },
+      "creatorShowcase": {
+        "title": "創作者展示",
+        "description": "完整的作品集系統，展現開發者的實力與成就。"
+      },
+      "investmentSponsorship": {
+        "title": "投資與贊助",
+        "description": "支持您喜愛的專案，參與創新應用的發展。"
+      },
+      "wishingWell": {
+        "title": "許願池",
+        "description": "發布您的開發需求，讓創作者為您打造專屬解決方案。"
+      },
+      "securityGuarantee": {
+        "title": "安全保障",
+        "description": "完善的交易保護機制，確保買賣雙方的權益。"
+      }
+    },
+    "highlights": {
+      "openSource": {
+        "title": "開源友善",
+        "description": "支持開源專案，促進技術交流與協作。"
+      },
+      "fastDeployment": {
+        "title": "快速部署",
+        "description": "一鍵部署功能，讓您的應用程式快速上線。"
+      },
+      "dataAnalysis": {
+        "title": "數據分析",
+        "description": "詳細的使用數據統計，幫助您優化產品表現。"
+      }
+    }
+  },
+  "StatsSection": {
+    "title": "平台數據一覽",
+    "subtitle": "見證我們不斷壯大的開發者生態。",
+    "mainStats": {
+      "totalApps": "總應用數",
+      "registeredUsers": "註冊用戶",
+      "totalDownloads": "總下載量",
+      "activeCreators": "活躍創作者"
+    },
+    "secondaryStats": {
+      "activeAuctions": "進行中競標",
+      "successfulDeals": "成功交易",
+      "totalInvestment": "總投資額",
+      "communityProjects": "社群專案"
+    },
+    "achievements": {
+      "title": "平台成就",
+      "subtitle": "我們為開發者社群創造的價值。",
+      "userSatisfaction": "用戶滿意度",
+      "technicalSupport": "技術支持回應",
+      "supportedLanguages": "支援語言"
+    }
+  },
+  "CTASection": {
+    "mainCTA": {
+      "title": "準備好加入我們了嗎？",
+      "subtitle": "立即註冊，開始探索編碼世界的無限可能。",
+      "buttons": {
+        "signUp": "免費註冊",
+        "browseApps": "瀏覽應用"
+      }
+    },
+    "roleBasedCTAs": {
+      "developers": {
+        "title": "開發者 & 創作者",
+        "subtitle": "展示您的作品，賺取收益。",
+        "features": [
+          "上傳並展示您的應用程式",
+          "參與競標系統，爭取更佳價格",
+          "建立您的個人品牌與作品集",
+          "獲得投資與贊助的機會"
+        ],
+        "button": "成為創作者"
+      },
+      "users": {
+        "title": "使用者 & 買家",
+        "subtitle": "發現優質的應用程式。",
+        "features": [
+          "瀏覽數以千計的優質應用",
+          "參與競標，獲得獨一無二的專案",
+          "投資並支持您喜愛的專案",
+          "發布您的需求，讓創作者為您開發"
+        ],
+        "button": "立即註訪"
+      }
+    },
+    "newsletter": {
+      "title": "訂閱我們的電子報",
+      "subtitle": "獲取最新的應用推薦、競標資訊與平台動態。",
+      "placeholder": "輸入您的電子郵件",
+      "button": "訂閱",
+      "privacy": "我們尊重您的隱私，絕不濫用您的信箱。"
+    }
+  },
+  "Footer": {
+    "description": "現代化的應用程式展示和交易平台，連接創作者與用戶，打造優質的編程生態系統。",
+    "platform": {
+      "title": "平台",
+      "apps": "應用程式",
+      "auctions": "拍賣系統",
+      "creators": "創作者",
+      "invest": "投資贊助",
+      "wishlist": "許願池",
+      "launchpad": "Launchpad"
+    },
+    "legal": {
+      "title": "法律",
+      "privacy": "隱私政策",
+      "terms": "服務條款",
+      "cookies": "Cookie 政策",
+      "contact": "聯繫我們"
+    },
+    "copyright": "保留所有權利。"
+  }
+}

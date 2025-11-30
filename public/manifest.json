@@ -1,0 +1,121 @@
+{
+  "name": "Vibe Coding Platform",
+  "short_name": "VibeCoding",
+  "description": "現代化的應用程式展示和交易平台",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "orientation": "portrait-primary",
+  "categories": ["productivity", "developer", "marketplace"],
+  "lang": "zh-TW",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/icons/icon-72x72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/icons/icon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/icons/icon-128x128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/icons/icon-144x144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/icons/icon-152x152.png",
+      "sizes": "152x152",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/icons/icon-384x384.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/desktop-home.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "首頁 - 桌面版"
+    },
+    {
+      "src": "/screenshots/mobile-home.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "首頁 - 手機版"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "瀏覽應用程式",
+      "short_name": "Apps",
+      "description": "瀏覽所有可用的應用程式",
+      "url": "/apps",
+      "icons": [
+        {
+          "src": "/icons/shortcut-apps.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "查看拍賣",
+      "short_name": "Auctions",
+      "description": "查看進行中的拍賣",
+      "url": "/auctions",
+      "icons": [
+        {
+          "src": "/icons/shortcut-auctions.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "創作者",
+      "short_name": "Creators",
+      "description": "探索優秀的創作者",
+      "url": "/creators",
+      "icons": [
+        {
+          "src": "/icons/shortcut-creators.png",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false,
+  "scope": "/",
+  "id": "vibe-coding-platform"
+}

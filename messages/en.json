@@ -1,0 +1,186 @@
+{
+  "Header": {
+    "apps": "Apps",
+    "auctions": "Auctions",
+    "creators": "Creators",
+    "invest": "Invest",
+    "wishlist": "Wishlist",
+    "faq": "FAQ",
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "dashboard": "Dashboard",
+    "settings": "Settings",
+    "logOut": "Log Out"
+  },
+  "HeroSection": {
+    "title": "Discover, Trade, and Launch",
+    "subtitle": "The ultimate marketplace for innovative web applications. Connect with creators, invest in potential, and find the perfect app for your needs.",
+    "button": "Explore Now",
+    "exploreButton": "Explore More",
+    "signUpButton": "Sign Up",
+    "highlights": {
+      "apps": "Apps Online",
+      "creators": "Creators",
+      "deals": "Deals Completed"
+    },
+     "appDirectory": {
+        "title": "App Directory",
+        "description": "Browse and search for a variety of feature-rich applications."
+      },
+      "auctionSystem": {
+        "title": "Auction System",
+        "description": "A transparent and fair bidding mechanism to get the proper value for quality projects."
+      },
+      "creatorCommunity": {
+        "title": "Creator Community",
+        "description": "Connect with other creators, share ideas, and collaborate on exciting projects."
+      },
+      "investmentSponsorship": {
+        "title": "Investment & Sponsorship",
+        "description": "Support your favorite projects and participate in the development of innovative applications."
+      }
+  },
+  "HomepageRankings": {
+    "title": "Homepage Rankings",
+    "subtitle": "Discover the most popular and newest apps, and top creators.",
+    "reloadButton": "Reload",
+    "popularAppsTitle": "Popular Apps",
+    "newestAppsTitle": "Newest Apps",
+    "topCreatorsTitle": "Top Creators",
+    "updateTime": "Update Time",
+    "cachedData": "Using cached data",
+    "staleData": "Data is stale",
+    "manualRefresh": "Please refresh manually",
+    "updating": "Updating...",
+    "more": "View More"
+  },
+  "FeaturesSection": {
+    "title": "Core Platform Features",
+    "subtitle": "We provide a complete ecosystem for developers and users to find what they need.",
+    "learnMore": "Learn More",
+    "features": {
+      "smartSearch": {
+        "title": "Smart Search",
+        "description": "Use advanced search algorithms to quickly find apps that meet your needs."
+      },
+      "auctionSystem": {
+        "title": "Auction System",
+        "description": "A transparent and fair bidding mechanism to get the proper value for quality projects."
+      },
+      "creatorShowcase": {
+        "title": "Creator Showcase",
+        "description": "A complete portfolio system to showcase developers' skills and achievements."
+      },
+      "investmentSponsorship": {
+        "title": "Investment & Sponsorship",
+        "description": "Support your favorite projects and participate in the development of innovative applications."
+      },
+      "wishingWell": {
+        "title": "Wishing Well",
+        "description": "Post your development needs and let creators build custom solutions for you."
+      },
+      "securityGuarantee": {
+        "title": "Security Guarantee",
+        "description": "A comprehensive transaction protection mechanism to ensure the rights of both buyers and sellers."
+      }
+    },
+    "highlights": {
+      "openSource": {
+        "title": "Open Source Friendly",
+        "description": "Support for open source projects, promoting technology sharing and collaboration."
+      },
+      "fastDeployment": {
+        "title": "Fast Deployment",
+        "description": "One-click deployment to get your application online quickly."
+      },
+      "dataAnalysis": {
+        "title": "Data Analysis",
+        "description": "Detailed usage statistics to help optimize product performance."
+      }
+    }
+  },
+  "StatsSection": {
+    "title": "Platform Statistics at a Glance",
+    "subtitle": "Witness our ever-growing developer ecosystem.",
+    "mainStats": {
+      "totalApps": "Total Apps",
+      "registeredUsers": "Registered Users",
+      "totalDownloads": "Total Downloads",
+      "activeCreators": "Active Creators"
+    },
+    "secondaryStats": {
+      "activeAuctions": "Active Auctions",
+      "successfulDeals": "Successful Deals",
+      "totalInvestment": "Total Investment",
+      "communityProjects": "Community Projects"
+    },
+    "achievements": {
+      "title": "Platform Achievements",
+      "subtitle": "The value we create for the developer community.",
+      "userSatisfaction": "User Satisfaction",
+      "technicalSupport": "Technical Support",
+      "supportedLanguages": "Supported Languages"
+    }
+  },
+  "CTASection": {
+    "mainCTA": {
+      "title": "Ready to join us?",
+      "subtitle": "Sign up now and start exploring the infinite possibilities of the coding world.",
+      "buttons": {
+        "signUp": "Sign Up for Free",
+        "browseApps": "Browse Apps"
+      }
+    },
+    "roleBasedCTAs": {
+      "developers": {
+        "title": "Developers & Creators",
+        "subtitle": "Showcase your work and earn revenue.",
+        "features": [
+          "Upload and showcase your applications",
+          "Participate in the auction system for better prices",
+          "Build your personal brand and portfolio",
+          "Get investment and sponsorship opportunities"
+        ],
+        "button": "Become a Creator"
+      },
+      "users": {
+        "title": "Users & Buyers",
+        "subtitle": "Discover quality applications.",
+        "features": [
+          "Browse thousands of quality applications",
+          "Participate in auctions to get unique projects",
+          "Invest in and support your favorite projects",
+          "Post your needs and have creators develop for you"
+        ],
+        "button": "Sign Up Now"
+      }
+    },
+    "newsletter": {
+      "title": "Subscribe to our newsletter",
+      "subtitle": "Get the latest app recommendations, auction information, and platform updates.",
+      "placeholder": "Enter your email",
+      "button": "Subscribe",
+      "privacy": "We respect your privacy and will never misuse your email."
+    }
+  },
+  "Footer": {
+    "description": "A modern application showcase and trading platform that connects creators and users to build a quality programming ecosystem.",
+    "platform": {
+      "title": "Platform",
+      "apps": "Apps",
+      "auctions": "Auctions",
+      "creators": "Creators",
+      "invest": "Invest & Sponsor",
+      "wishlist": "Wishlist",
+      "launchpad": "Launchpad"
+    },
+    "legal": {
+      "title": "Legal",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service",
+      "cookies": "Cookie Policy",
+      "contact": "Contact Us"
+    },
+    "copyright": "All rights reserved."
+  }
+}
